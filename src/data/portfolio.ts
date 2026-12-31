@@ -205,12 +205,12 @@ export const portfolio: PortfolioData = {
   galeri: [
     { foto: "/gallery/log-01.webp", judul: "Sehabis acara" },
     { foto: "/gallery/log-02.webp", judul: "Serah terima" },
-    { foto: "/gallery/log-03.webp", judul: "Basecamp malam" },
+    { foto: "/gallery/log-03-v2.webp", judul: "Basecamp malam" },
     { foto: "/gallery/log-04.webp", judul: "Almamater" },
     { foto: "/gallery/log-05.webp", judul: "Sesi malam" },
-    { foto: "/gallery/log-06.webp", judul: "Di atas awan" },
-    { foto: "/gallery/log-07.webp", judul: "Tepi taman" },
-    { foto: "/gallery/log-08.webp", judul: "MABES TIF 2022" },
+    { foto: "/gallery/log-06-v2.webp", judul: "Di atas awan" },
+    { foto: "/gallery/log-07-v2.webp", judul: "Tepi taman" },
+    { foto: "/gallery/log-08-v2.webp", judul: "MABES TIF 2022" },
   ],
 
   skill: [
