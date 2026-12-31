@@ -101,7 +101,7 @@ export const portfolio: PortfolioData = {
   fokus: "Web Development",
   lokasi: "Bandung, Indonesia",
   bio: "Membangun aplikasi web yang bersih, cepat, dan mudah digunakan — dari antarmuka hingga logika di belakangnya.",
-  cv: "",
+  cv: "/cv.pdf",
 
   foto: "/pilot.webp", // tampilan awal: foto setengah badan
   fotoHover: "",          // saat hover: kosong = astronaut pixel
