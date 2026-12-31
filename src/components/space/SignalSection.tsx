@@ -281,7 +281,7 @@ export function SignalSection({ motionRef }: { motionRef: MotionRef }) {
             <div
               className="channels"
               id="channels"
-              style={{ gridTemplateColumns: "repeat(4, minmax(0, 1fr))" }}
+              style={{ gridTemplateColumns: "repeat(2, minmax(0, 1fr))" }}
             >
               {CHANNELS.filter((ch) => (portfolio.kontak?.[ch.key] || "").trim()).map((ch) => {
                 const value = portfolio.kontak?.[ch.key] || "";
@@ -293,14 +293,13 @@ export function SignalSection({ motionRef }: { motionRef: MotionRef }) {
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
-                  aspectRatio: "1 / 1",
-                  padding: 10,
+                  padding: "18px 10px",
                 } as const;
                 const iconEl = icon ? (
                   <PixelSprite
                     rows={icon}
                     style={{
-                      width: "min(48px, 72%)",
+                      width: "min(72px, 62%)",
                       height: "auto",
                       aspectRatio: "1 / 1",
                       flex: "none",
