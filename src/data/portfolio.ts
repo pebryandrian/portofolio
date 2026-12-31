@@ -1,0 +1,194 @@
+/**
+ * ---------------------------------------------------------------------------
+ * ISI DATA PORTOFOLIO DI SINI
+ * ---------------------------------------------------------------------------
+ * Tulis nilai di antara tanda kutip "...". Yang dikosongkan tampil sebagai
+ * placeholder di halaman.
+ *
+ * Foto: taruh file di folder `public/`, lalu tulis path-nya, contoh:
+ *   foto: "/foto.png"
+ * CV: tulis link Google Drive atau path file di public, contoh:
+ *   cv: "/cv.pdf"
+ * ---------------------------------------------------------------------------
+ */
+
+export type EducationItem = {
+  tempat: string;
+  jurusan: string;
+  tahun: string;
+  keterangan: string;
+};
+
+export type ExperienceItem = {
+  tempat: string;
+  posisi: string;
+  tahun: string;
+  keterangan: string;
+};
+
+export type ProjectItem = {
+  nama: string;
+  deskripsi: string;
+  teknologi: string;
+  link: string;
+  gambar: string;
+};
+
+export type AwardItem = {
+  nama: string;
+  penerbit: string;
+  tahun: string;
+  link: string;
+};
+
+export type ContactChannels = {
+  instagram: string;
+  github: string;
+  linkedin: string;
+  tiktok: string;
+  email: string;
+};
+
+export type ContactKey = keyof ContactChannels;
+
+export type PortfolioData = {
+  nama: string;
+  /** Posisi profesional, tampil di hero dan kartu pilot. */
+  peran: string;
+  /** Bidang keahlian utama, tampil di kartu pilot. */
+  fokus: string;
+  /** Kota/domisili, tampil di hero dan kartu pilot. */
+  lokasi: string;
+  bio: string;
+  cv: string;
+
+  /** Foto setengah badan tampilan utama (PNG transparan). Kosong = astronaut pixel. */
+  foto: string;
+  /** Tampilan saat kursor hover (penyibak sorot). Kosong = astronaut pixel. */
+  fotoHover: string;
+
+  pendidikan: EducationItem[];
+  pengalaman: ExperienceItem[];
+
+  /** Tambah atau hapus baris sesukamu; angka di planet ikut berubah. */
+  proyek: ProjectItem[];
+  sertifikat: AwardItem[];
+  penghargaan: AwardItem[];
+
+  /** Benda melayang di bagian paling bawah, contoh: "HTML", "React". */
+  skill: string[];
+
+  /** Cukup tulis username (atau link lengkap). */
+  kontak: ContactChannels;
+
+  /** Domain produksi untuk metadata, sitemap, dan OG image. */
+  url: string;
+};
+
+export const portfolio: PortfolioData = {
+  nama: "Pebry Andrian Jr",
+  peran: "Full-Stack Developer",
+  fokus: "Web Development",
+  lokasi: "Bandung, Indonesia",
+  bio: "Membangun aplikasi web yang bersih, cepat, dan mudah digunakan — dari antarmuka hingga logika di belakangnya.",
+  cv: "",
+
+  foto: "/bieeeeeee.png", // tampilan awal: foto setengah badan
+  fotoHover: "",          // saat hover: kosong = astronaut pixel
+
+  pendidikan: [
+    {
+      tempat: "Universitas Pasundan",
+      jurusan: "Teknik Informatika",
+      tahun: "2022 – sekarang",
+      keterangan: "Fokus pada pengembangan web modern.",
+    },
+  ],
+  pengalaman: [],
+
+  proyek: [
+    {
+      nama: "Invisual Work Management",
+      deskripsi:
+        "Aplikasi work management untuk studio kreatif: proyek, tugas, Kanban, Gantt, Calendar, dan Doc dengan peran PM & Member.",
+      teknologi: "Next.js · TypeScript · Supabase · Tailwind CSS",
+      link: "https://github.com/pebryandrian/invisual-work-management",
+      gambar: "",
+    },
+    {
+      nama: "CaptionKu",
+      deskripsi:
+        "Pembuat caption media sosial & deskripsi produk berbasis AI untuk UMKM Indonesia.",
+      teknologi: "Next.js · Google Gemini · TypeScript · Tailwind CSS",
+      link: "https://captionku-one.vercel.app",
+      gambar: "",
+    },
+    {
+      nama: "Jigokubara-Gumi",
+      deskripsi:
+        "Sistem administrasi organisasi roleplay FiveM: stok brankas, deposit/withdraw, crafting, dan audit log.",
+      teknologi: "Next.js · Supabase · Tailwind CSS · Playwright",
+      link: "https://jigokubara-gumi.vercel.app",
+      gambar: "",
+    },
+    {
+      nama: "Invisual Studio",
+      deskripsi:
+        "Website studio desain visual: identitas visual, ilustrasi, dan desain kemasan.",
+      teknologi: "Next.js · TypeScript · Tailwind CSS · Framer Motion",
+      link: "https://invisual-five.vercel.app",
+      gambar: "",
+    },
+    {
+      nama: "UNHEIR",
+      deskripsi:
+        "Storefront studio clothing independen: katalog, varian warna & ukuran, keranjang, checkout, dan riwayat pesanan.",
+      teknologi: "Next.js · Supabase · Tailwind CSS",
+      link: "https://unheir.vercel.app",
+      gambar: "",
+    },
+    {
+      nama: "HB Wallet",
+      deskripsi:
+        "PWA keuangan pribadi berbahasa Indonesia: catat transaksi, budget, dan insight 50/30/20.",
+      teknologi: "Next.js · Supabase · Recharts · Capacitor",
+      link: "https://hb-wallet-phi.vercel.app",
+      gambar: "",
+    },
+    {
+      nama: "Undara",
+      deskripsi:
+        "Platform undangan pernikahan digital: 6 templat, editor pratinjau langsung, checkout, dan RSVP tamu.",
+      teknologi: "Vite · Node.js · SQLite",
+      link: "https://github.com/pebryandrian/undara",
+      gambar: "",
+    },
+  ],
+  sertifikat: [],
+  penghargaan: [],
+
+  skill: [
+    "TypeScript",
+    "JavaScript",
+    "Next.js",
+    "React",
+    "Tailwind CSS",
+    "Node.js",
+    "Supabase",
+    "PHP",
+    "Laravel",
+    "Java",
+    "Vite",
+    "Git",
+  ],
+
+  kontak: {
+    instagram: "",
+    github: "pebryandrian",
+    linkedin: "pebry-andrian-",
+    tiktok: "",
+    email: "febryandrianjr@gmail.com",
+  },
+
+  url: "https://pebryandrian.vercel.app",
+};

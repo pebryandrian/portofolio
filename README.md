@@ -1,36 +1,115 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portofolio Pebry Andrian — Pixel Space
 
-## Getting Started
+Portofolio satu halaman bertema **pixel art luar angkasa**, dibangun dengan
+**Next.js 16 (App Router) + React 19 + TypeScript**. Semua ilustrasi (roket,
+astronaut, planet, UFO, satelit, ikon) digambar langsung di `<canvas>` dari
+sprite pixel — tanpa file gambar raster.
 
-First, run the development server:
+## 1. Menjalankan proyek
+
+Butuh **Node.js 20+**.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # production build + type check
+npm run start    # jalankan hasil build
+npm run lint     # ESLint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 2. Struktur folder
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+src/
+├─ app/
+│  ├─ layout.tsx        # font (Press Start 2P, VT323), metadata, SEO
+│  ├─ page.tsx          # beranda → <SpacePortfolio />
+│  ├─ globals.css       # seluruh gaya halaman (tema luar angkasa)
+│  ├─ not-found.tsx     # halaman 404 pixel
+│  ├─ robots.ts / sitemap.ts / icon.svg
+├─ components/space/
+│  ├─ SpacePortfolio.tsx # orkestrasi: langit, scroll, GSAP, navigasi, loader
+│  ├─ HeroScene.tsx      # peluncuran roket (pin + scrub)
+│  ├─ PilotSection.tsx   # kartu pilot + ganti baju astronaut
+│  ├─ WorksSection.tsx   # planet pemilih proyek/sertifikat/penghargaan
+│  ├─ OrbitSection.tsx   # jalur orbit pendidikan & pengalaman
+│  ├─ SignalSection.tsx  # kontak, buku tamu lokal, benda melayang
+│  ├─ Loader.tsx         # layar loading roket
+│  ├─ pixels.ts          # palet, sprite, planet, noise
+│  ├─ sky.ts / scene.ts  # langit bintang & adegan peluncuran di canvas
+│  ├─ loadGsap.ts        # muat GSAP + ScrollTrigger dari CDN saat dibutuhkan
+│  └─ PixelSprite.tsx    # komponen canvas sprite/planet
+├─ data/
+│  └─ portfolio.ts       # ⭐ semua isi portofolio diedit di sini
+└─ types/gsap.d.ts       # tipe minimal GSAP
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 3. Mengisi data → `src/data/portfolio.ts`
 
-## Learn More
+Semua teks dan tautan ada di satu file. Yang dikosongkan tampil sebagai
+placeholder abu-abu di halaman.
 
-To learn more about Next.js, take a look at the following resources:
+```ts
+export const portfolio: PortfolioData = {
+  nama: "Pebry Andrian",
+  peran: "Web Developer",
+  fokus: "Web Development",
+  lokasi: "Bandung, Indonesia",
+  bio: "",
+  cv: "",                 // link Google Drive atau "/cv.pdf"
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+  foto: "/bieeeeeee.png", // tampilan awal (setengah badan)
+  fotoHover: "",          // saat hover (kosong = astronaut pixel)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+  pendidikan: [...],
+  pengalaman: [...],
+  proyek: [...],          // nama, deskripsi, teknologi, link, gambar
+  sertifikat: [...],      // nama, penerbit, tahun, link
+  penghargaan: [...],
+  skill: [...],           // benda melayang di bagian bawah
+  kontak: { instagram, github, linkedin, tiktok, email },
+  url: "https://pebryandrian.com", // ganti sebelum deploy (SEO/OG)
+};
+```
 
-## Deploy on Vercel
+- `foto` (tampilan awal) dan `fotoHover` (saat hover) sebaiknya berupa
+  potret setengah badan dengan bingkai yang sama. Jika `fotoHover` kosong,
+  hover menampilkan astronaut pixel setengah badan bawaan yang siluetnya
+  sudah disesuaikan dengan `foto`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Jumlah planet kategori (`proyek`, `sertifikat`, `penghargaan`) mengikuti
+  panjang array secara otomatis. Tambah/hapus baris sesukamu.
+- `skill` mengisi chip yang melayang dan bisa digeser/dilempar.
+- `kontak` cukup diisi username (mis. `"pebry"`) atau URL lengkap.
+- `pendidikan` dan `pengalaman` membentuk jalur orbit zigzag.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 4. Perilaku halaman
+
+- **Loader:** roket + meter progres; klik untuk melewati.
+- **Peluncuran:** saat scroll, roket meluncur, awan & tanah bergeser, lalu
+  muncul "WELCOME TO MY PORTFOLIO" (dipin 240% lalu scrub).
+- **Pilot:** arahkan kursor (desktop) untuk menampilkan astronaut hanya di
+  area sekitar kursor. Tidak ada aksi klik/ketuk; tampilan diam selalu foto.
+- **Karya:** pilih planet untuk berganti kategori. Kartu tampil sebagai rel
+  horizontal (bisa diseret, digeser dengan tombol panah, atau `Shift` +
+  roda); di desktop rel menempel di layar sehingga scroll ke bawah menggeser
+  kartu ke samping dulu sebelum halaman lanjut.
+- **Jalur:** garis orbit terisi saat di-scroll, entri aktif menyala.
+- **Sinyal:** buku tamu disimpan di `localStorage` browser (mode contoh).
+- **Benda melayang:** chip skill memantul, bisa diseret dan dilempar.
+- **Menu samping/bawah** mengikuti bagian aktif; UFO menandai menu aktif,
+  roket kecil menandai progres scroll.
+- **Animasi otomatis:** loader dan seluruh animasi scroll langsung berjalan
+  saat halaman pertama dibuka.
+
+## 5. Teknis
+
+- GSAP 3.12.5 + ScrollTrigger dimuat dari CDN (cdnjs), hanya untuk halaman ini
+  dan hanya saat animasi dimulai. Bila CDN gagal dimuat, halaman tetap tampil
+  tanpa animasi scroll.
+- Font: **Press Start 2P** (judul/label) dan **VT323** (isi), di-optimalkan
+  lewat `next/font/google` (tanpa request ke Google saat runtime).
+- Semua interaksi, kanvas, dan animasi ada di client component; metadata/SEO
+  tetap dirender di server (`src/app/layout.tsx`).
+- Deploy: `netlify.toml` sudah disiapkan untuk Netlify (`@netlify/plugin-nextjs`);
+  Vercel juga langsung mendeteksi Next.js. Ganti `portfolio.url` sebelum deploy.

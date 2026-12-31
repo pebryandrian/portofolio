@@ -1,26 +1,1470 @@
-@import "tailwindcss";
-
+/* ==========================================================================
+   PORTOFOLIO LUAR ANGKASA — gaya pixel art
+   Layout: peluncuran roket -> kartu pilot (badan kiri, data kanan) -> planet
+   pemilih karya -> jalur orbit zigzag -> stasiun sinyal -> ruang tanpa
+   gravitasi. Menu di samping (laptop) atau bawah (HP).
+   ========================================================================== */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --space: #0b0d2a;
+  --panel: #151945;
+  --nebula: #3b1f6b;
+  --cyan: #4de8ff;
+  --pink: #ff5ec4;
+  --yellow: #ffd23f;
+  --gold: #a56b00;
+  --star: #f4f4ff;
+  --muted: #b7bbe8;
+  --display: var(--font-press-start), "Courier New", monospace;
+  --body: var(--font-vt323), "Courier New", monospace;
+  color-scheme: dark;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  background: var(--space);
+  color: var(--star);
+  font: 21px/1.35 var(--body);
+  -webkit-text-size-adjust: 100%;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  background: var(--space);
+  z-index: 30;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+canvas {
+  image-rendering: pixelated;
+  display: block;
+}
+
+#neb,
+#stars {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ol,
+ul,
+dl,
+dd {
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--cyan);
+  outline-offset: 5px;
+}
+
+.wrap {
+  max-width: 960px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+@media (min-width: 900px) and (max-width: 1240px) {
+  .wrap {
+    padding-left: 128px;
+  }
+}
+
+.ph {
+  opacity: 0.65;
+}
+
+.px {
+  --edge: var(--cyan);
+  background: var(--panel);
+  margin: 4px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  box-shadow:
+    0 -4px 0 var(--edge),
+    0 4px 0 var(--edge),
+    -4px 0 0 var(--edge),
+    4px 0 0 var(--edge);
+}
+
+.btn {
+  display: inline-block;
+  font: 11px/1.5 var(--display);
+  padding: 12px 14px;
+  margin: 4px 8px 12px 4px;
+  border: 0;
+  cursor: pointer;
+  text-decoration: none;
+  background: var(--yellow);
+  color: var(--space);
+  box-shadow:
+    0 -4px 0 var(--yellow),
+    -4px 0 0 var(--yellow),
+    4px 0 0 var(--yellow),
+    0 4px 0 var(--yellow),
+    0 9px 0 var(--gold);
+}
+
+.btn:active {
+  transform: translateY(4px);
+}
+
+.sec {
+  padding-block: 88px 40px;
+}
+
+/* Beri ruang lega antara kartu pilot dan "halaman portofolio" (planet)
+   supaya judul yang beranimasi tidak menempel ke profil. */
+#pilot {
+  margin-top: clamp(-420px, -38vh, -250px);
+  padding-bottom: clamp(48px, 6vw, 96px);
+}
+
+/* Di layar sempit hero terlalu tinggi untuk ditarik sejauh desktop. */
+@media (max-width: 899px) {
+  #pilot {
+    margin-top: -14vh;
+  }
+}
+
+#misi {
+  padding-top: clamp(84px, 10vw, 140px);
+}
+
+/* Deretan kartu karya muat selebar ini agar beberapa kartu terlihat
+   sekaligus seperti carousel. */
+#misi .wrap {
+  max-width: 1240px;
+}
+
+#pilot,
+#misi,
+#jalur {
+  overflow: hidden;
+}
+
+.title {
+  font: clamp(19px, 5vw, 32px) / 1.5 var(--display);
+  color: var(--yellow);
+  text-shadow: 4px 4px 0 var(--nebula);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.sub {
+  text-align: center;
+  color: var(--muted);
+  margin: 6px 0 36px;
+}
+
+/* roket penanda scroll */
+.prog {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: env(safe-area-inset-top, 0px);
+  height: 30px;
+  z-index: 25;
+  pointer-events: none;
+  background: linear-gradient(var(--space) 55%, transparent);
+}
+
+.prog::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 12px;
+  height: 4px;
+  background: var(--nebula);
+}
+
+#trail {
+  position: absolute;
+  left: 0;
+  top: 12px;
+  height: 4px;
+  width: 0;
+  background: var(--yellow);
+}
+
+#ship {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 30px;
+  height: 28px;
+}
+
+#ship canvas {
+  position: absolute;
+  left: 4px;
+  top: -1px;
+  width: 22px;
+  height: 30px;
+  transform: rotate(90deg);
+}
+
+#ship i {
+  position: absolute;
+  left: -10px;
+  top: 10px;
+  width: 12px;
+  height: 8px;
+  background: var(--yellow);
+}
+
+.anim #ship i {
+  animation: flick 0.18s steps(2) infinite;
+}
+
+@keyframes flick {
+  50% {
+    background: var(--pink);
+    width: 7px;
+    translate: 5px 0;
+  }
+}
+
+/* menu + UFO */
+.dock {
+  position: fixed;
+  z-index: 20;
+  display: flex;
+  gap: 2px;
+  padding: 5px;
+  white-space: nowrap;
+  background: rgba(21, 25, 69, 0.95);
+  box-shadow:
+    0 -3px 0 var(--nebula),
+    0 3px 0 var(--nebula),
+    -3px 0 0 var(--nebula),
+    3px 0 0 var(--nebula);
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 10px);
+}
+
+.dock a {
+  text-decoration: none;
+  padding: 5px clamp(7px, 2.3vw, 16px);
+  text-align: center;
+}
+
+.dock a.on {
+  background: var(--pink);
+  color: var(--space);
+}
+
+#ufo {
+  position: absolute;
+  width: 40px;
+  height: 20px;
+  left: 0;
+  top: -21px;
+  transition:
+    left 0.45s steps(9),
+    top 0.45s steps(9);
+  pointer-events: none;
+}
+
+@media (min-width: 900px) {
+  .dock {
+    flex-direction: column;
+    left: calc(env(safe-area-inset-left, 0px) + 14px);
+    bottom: auto;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .dock a {
+    padding: 9px 14px;
+  }
+}
+
+/* peluncuran */
+#home {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 520px;
+  overflow: hidden;
+}
+
+.layer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+}
+
+#intro {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 11%;
+  text-align: center;
+}
+
+#intro h1 {
+  font: clamp(38px, 6.4vw, 76px) / 1.3 var(--display);
+  text-shadow:
+    5px 5px 0 var(--pink),
+    10px 10px 0 var(--nebula);
+  text-transform: uppercase;
+}
+
+#intro h1 span {
+  display: block;
+}
+
+#intro p {
+  margin-top: 16px;
+  color: var(--yellow);
+  padding-inline: 16px;
+  text-shadow: 2px 2px 0 var(--space);
+}
+
+#intro #htag {
+  margin-top: 20px;
+  color: var(--cyan);
+  font-size: clamp(20px, 2.6vw, 28px);
+  text-shadow:
+    2px 2px 0 var(--nebula),
+    2px 2px 0 var(--space);
+}
+
+#intro #hrole {
+  margin-top: 6px;
+}
+
+#welcome {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 28%;
+  text-align: center;
+  font: clamp(22px, 4.6vw, 56px) / 1.6 var(--display);
+}
+
+#welcome .line {
+  display: block;
+  white-space: nowrap;
+}
+
+#welcome .c {
+  display: inline-block;
+  text-shadow: 4px 4px 0 var(--pink);
+}
+
+html:not(.anim) #welcome,
+html:not(.anim) #floater {
+  display: none;
+}
+
+#rocketbox {
+  --rw: clamp(104px, 13vw, 180px);
+  position: absolute;
+  width: var(--rw);
+  left: calc(50% - var(--rw) / 2);
+  bottom: 14%;
+}
+
+#bigrocket {
+  width: 100%;
+  height: auto;
+}
+
+#flame {
+  position: absolute;
+  left: 20%;
+  top: 97%;
+  width: 60%;
+  height: auto;
+  visibility: hidden;
+}
+
+#rocketbox.fire #flame {
+  visibility: visible;
+}
+
+#rocketbox.shake #bigrocket {
+  animation: shake 0.12s steps(2) infinite;
+}
+
+@keyframes shake {
+  50% {
+    translate: 3px 0;
+  }
+}
+
+.cloud {
+  position: absolute;
+  bottom: 0;
+  width: 60%;
+  height: 55%;
+  pointer-events: none;
+}
+
+#cloudL {
+  left: 0;
+}
+
+#cloudR {
+  right: 0;
+}
+
+#floater {
+  position: absolute;
+  right: 8%;
+  bottom: auto;
+  top: 46%;
+  width: clamp(80px, 11vw, 140px);
+  height: auto;
+}
+
+.anim #floater {
+  animation: drift 3s steps(10) infinite alternate;
+}
+
+@keyframes drift {
+  from {
+    translate: 0 -12px;
+    rotate: -6deg;
+  }
+
+  to {
+    translate: 0 14px;
+    rotate: 7deg;
+  }
+}
+
+.hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 60px);
+  text-align: center;
+  text-shadow: 2px 2px 0 var(--space);
+  z-index: 2;
+}
+
+.anim .hint {
+  animation: blink 1.4s steps(1) infinite;
+  width: fit-content;
+  margin-inline: auto;
+  padding: 0 12px;
+  background: var(--space);
+}
+
+@keyframes blink {
+  50% {
+    visibility: hidden;
+  }
+}
+
+@media (min-width: 900px) {
+  #intro,
+  #welcome {
+    left: max(140px, 11%);
+    right: auto;
+    text-align: left;
+  }
+
+  #intro {
+    top: 22%;
+    max-width: 55vw;
+  }
+
+  #intro p {
+    padding-inline: 0;
+  }
+
+  #rocketbox {
+    left: calc(70% - var(--rw) / 2);
+  }
+
+  #floater {
+    right: 14%;
+    bottom: auto;
+    top: calc(28% - 2vw);
+  }
+
+  .hint {
+    bottom: 18px;
+  }
+}
+
+/* kartu pilot */
+.pilot {
+  display: grid;
+  grid-template-columns: 290px minmax(0, 1fr);
+  gap: 44px;
+  align-items: center;
+}
+
+.pod {
+  text-align: center;
+  min-width: 0;
+}
+
+#suit {
+  --mx: 50%;
+  --my: 50%;
+  position: relative;
+  display: block;
+  width: 264px;
+  height: 440px;
+  margin: 0 auto;
+  border: 0;
+  padding: 0;
+  cursor: default;
+  background: linear-gradient(var(--nebula), var(--panel) 60%);
+  clip-path: polygon(
+    0 100%,
+    0 90px,
+    12px 90px,
+    12px 58px,
+    30px 58px,
+    30px 32px,
+    56px 32px,
+    56px 14px,
+    92px 14px,
+    92px 0,
+    172px 0,
+    172px 14px,
+    208px 14px,
+    208px 32px,
+    234px 32px,
+    234px 58px,
+    252px 58px,
+    252px 90px,
+    264px 90px,
+    264px 100%
+  );
+}
+
+/* Lapisan karakter di dalam kartu. #person = tampilan diam (foto), #spacesuit
+   = astronaut pixel yang tersibak lingkaran sorot saat hover. */
+.stage {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 264px;
+  height: 422px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Astronot bust bawaan (48x50 sel) dipetakan ke kotak konten yang sama
+   dengan foto setengah badan di bawah (356x356 px, y 66..422) sehingga
+   siluetnya bertumpuk saat sorotan hover dibuka. */
+.stage .bust {
+  position: absolute;
+  left: 50%;
+  top: 66px;
+  width: 356px;
+  height: 356px;
+  max-width: none;
+  transform: translateX(-50%);
+  image-rendering: pixelated;
+}
+
+/* Foto setengah badan (bieeeeeee.png 1920x2072, konten X 186..1765,
+   Y 457..2071 = 1580x1615). Dipetakan ke kotak konten 348x356 px pada
+   y 66..422 dan digeser 3.42px agar pusat wajah pas di tengah kartu. */
+.stage .photo {
+  position: absolute;
+  left: 50%;
+  top: -34.72px;
+  width: auto;
+  height: 456.68px;
+  max-width: none;
+  transform: translateX(calc(-50% - 3.42px));
+}
+
+#person {
+  clip-path: inset(0 0 0 0);
+}
+
+/* Saat hover, hanya area di sekitar kursor yang menampilkan astronot.
+   Tanpa transition: posisi lingkaran di-update tiap frame oleh JS agar
+   tidak tertinggal dari kursor (transition dengan steps membuat sorot
+   terasa lag karena animasi di-restart di setiap pointermove). */
+#spacesuit {
+  clip-path: circle(0 at var(--mx) var(--my));
+}
+
+#suit.spot #spacesuit {
+  clip-path: circle(64px at var(--mx) var(--my));
+}
+
+.pad {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: 8px;
+  height: 10px;
+  background: var(--cyan);
+  z-index: 3;
+}
+
+.data h2 {
+  font: clamp(20px, 4.2vw, 32px) / 1.55 var(--display);
+  margin: 4px 0 16px;
+}
+
+.data h2 span {
+  color: var(--yellow);
+  display: block;
+}
+
+.hello {
+  font: 13px var(--display);
+  color: var(--cyan);
+}
+
+.data > p {
+  color: var(--muted);
+}
+
+.data dl {
+  margin: 18px 4px 24px;
+  padding: 8px 18px;
+}
+
+.data dl div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 14px;
+  padding: 7px 0;
+  border-bottom: 2px dashed var(--nebula);
+}
+
+.data dl div:last-child {
+  border: 0;
+}
+
+.data dt {
+  color: var(--cyan);
+  width: 100px;
+}
+
+.status {
+  min-height: 1.4em;
+  color: var(--yellow);
+  font-size: 19px;
+}
+
+@media (max-width: 760px) {
+  .pilot {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+}
+
+/* karya */
+.assemble {
+  font: min(88px, calc((100vw - 48px) / 10)) / 1.3 var(--display);
+  white-space: nowrap;
+  text-align: center;
+}
+
+@media (min-width: 900px) and (max-width: 1240px) {
+  .assemble {
+    font-size: calc((100vw - 170px) / 10);
+  }
+}
+
+.assemble span {
+  display: inline-block;
+  text-shadow: 0.07em 0.07em 0 var(--pink);
+}
+
+.trio {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 44px;
+}
+
+.world {
+  position: relative;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  padding: 18px 0 6px;
+  min-width: 0;
+}
+
+.world canvas {
+  position: relative;
+  z-index: 1;
+  width: min(168px, 100%);
+  height: auto;
+  margin: 0 auto;
+  transition: translate 0.25s steps(4);
+}
+
+.world i {
+  position: absolute;
+  left: 50%;
+  top: 22px;
+  width: 34%;
+  max-width: 56px;
+  height: min(62px, 10vw);
+  margin-left: max(-28px, -17%);
+  background: var(--star);
+  border-top: 8px solid var(--cyan);
+  box-sizing: border-box;
+  opacity: 0;
+  transition:
+    transform 0.3s steps(6),
+    opacity 0.2s steps(3);
+}
+
+.world i.r {
+  border-color: var(--pink);
+}
+
+.world:hover i,
+.world:focus-visible i,
+.world[aria-pressed="true"] i {
+  opacity: 1;
+}
+
+.world:hover i.l,
+.world:focus-visible i.l,
+.world[aria-pressed="true"] i.l {
+  transform: translate(-82%, -12px) rotate(-22deg);
+}
+
+.world:hover i.r,
+.world:focus-visible i.r,
+.world[aria-pressed="true"] i.r {
+  transform: translate(82%, -12px) rotate(22deg);
+}
+
+.world:hover canvas {
+  translate: 0 -6px;
+}
+
+.world b {
+  display: block;
+  font: 16px/2 var(--display);
+  color: var(--yellow);
+}
+
+.world span {
+  display: inline-block;
+  font-size: clamp(17px, 4.2vw, 23px);
+  padding: 0 6px;
+}
+
+.world[aria-pressed="true"] span {
+  background: var(--pink);
+  color: var(--space);
+}
+
+/* Panggung karya di desktop: judul + planet + rel kartu muat satu layar
+   penuh (100svh) dan menempel selama kartu digeser ke samping. Jika muat
+   semua kartu (tanpa pin), panggung tetap setinggi layar dengan isi
+   berada di tengah. */
+@media (min-width: 900px) {
+  .works-stage {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .stage-top {
+    flex: 0 1 auto;
+  }
+
+  #misi .sub {
+    margin-bottom: 20px;
+  }
+
+  .trio {
+    margin-bottom: 20px;
+  }
+
+  .card {
+    gap: 6px;
+  }
+
+  .shot {
+    height: 168px;
+  }
+
+  .card h3 {
+    margin-top: 2px;
+  }
+}
+
+/* Layar pendek (mis. 1366x768): kecilkan panggung karya agar judul, planet,
+   dan seluruh kartu tetap muat dalam satu layar tanpa terpotong. */
+@media (min-width: 900px) and (max-height: 820px) {
+  .works-stage {
+    justify-content: flex-start;
+    padding-top: 10px;
+  }
+
+  .stage-top {
+    transform: scale(0.88);
+    transform-origin: top center;
+    margin-bottom: -40px;
+  }
+
+  .rail .grid {
+    padding-top: 4px;
+    padding-bottom: 8px;
+  }
+
+  .shot {
+    height: clamp(96px, 15vh, 160px);
+  }
+
+  .card {
+    gap: 2px;
+    padding: 12px;
+  }
+
+  .card h3 {
+    font-size: 27px;
+  }
+}
+
+/* Layar sangat pendek (mis. 1280x720): rapatkan lagi agar kartu tetap utuh. */
+@media (min-width: 900px) and (max-height: 740px) {
+  .stage-top {
+    transform: scale(0.8);
+    margin-bottom: -66px;
+  }
+
+  .shot {
+    height: clamp(84px, 13vh, 132px);
+  }
+}
+
+/* Rel horizontal: digeser dengan scroll, seret, Shift+roda, atau panah. */
+.rail {
+  position: relative;
+}
+
+.grid {
+  display: flex;
+  width: 100%;
+  gap: 24px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 8px 6px 30px;
+  margin: 0 -6px;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: var(--nebula) transparent;
+  cursor: grab;
+}
+
+/* Di layar sempit cukup geser alami dengan sentuhan + snap. */
+@media (max-width: 899px) {
+  .grid {
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: 6px;
+  }
+}
+
+.grid.dragging {
+  cursor: grabbing;
+  user-select: none;
+}
+
+@media (max-width: 899px) {
+  .grid.dragging {
+    scroll-snap-type: none;
+  }
+}
+
+.grid::-webkit-scrollbar {
+  height: 8px;
+}
+
+.grid::-webkit-scrollbar-track {
+  background: rgba(59, 31, 107, 0.35);
+}
+
+.grid::-webkit-scrollbar-thumb {
+  background: var(--nebula);
+}
+
+.grid:focus-visible {
+  outline: 3px solid var(--cyan);
+  outline-offset: 6px;
+}
+
+.rail-btn {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  padding: 0 0 4px;
+  font: 18px/1 var(--display);
+  color: var(--space);
+  background: var(--cyan);
+  box-shadow:
+    0 -4px 0 var(--cyan),
+    0 4px 0 var(--cyan),
+    -4px 0 0 var(--cyan),
+    4px 0 0 var(--cyan),
+    0 9px 0 #1b7f96;
+  cursor: pointer;
+  translate: 0 -50%;
+}
+
+.rail-btn.prev {
+  left: -22px;
+}
+
+.rail-btn.next {
+  right: -22px;
+}
+
+.rail-btn:hover:not(:disabled) {
+  background: var(--yellow);
+}
+
+.rail-btn:active:not(:disabled) {
+  translate: 0 calc(-50% + 4px);
+  box-shadow:
+    0 -4px 0 var(--yellow),
+    0 4px 0 var(--yellow),
+    -4px 0 0 var(--yellow),
+    4px 0 0 var(--yellow);
+}
+
+.rail-btn:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+@media (max-width: 700px) {
+  .rail-btn {
+    display: none;
+  }
+}
+
+.card {
+  --edge: var(--nebula);
+  flex: 0 0 min(380px, 82vw);
+  margin: 0;
+  scroll-snap-align: start;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: transform 0.12s;
+}
+
+.card:hover {
+  --edge: var(--cyan);
+}
+
+.shot {
+  height: 184px;
+  background: var(--space);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.shot canvas {
+  width: 140px;
+  height: 100px;
+}
+
+.shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card h3 {
+  font: 400 30px/1.15 var(--body);
+  margin-top: 6px;
+}
+
+.card p {
+  color: var(--muted);
+}
+
+.card .desc {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+}
+
+.card .tech {
+  color: var(--cyan);
+  font-size: 18px;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+  line-clamp: 1;
+  overflow: hidden;
+}
+
+.card a.go-link {
+  margin-top: auto;
+  align-self: flex-start;
+  display: inline-block;
+  padding: 10px 14px;
+  font: 11px/1.4 var(--display);
+  color: var(--space);
+  text-decoration: none;
+  background: var(--cyan);
+  box-shadow:
+    0 -3px 0 var(--cyan),
+    0 3px 0 var(--cyan),
+    -3px 0 0 var(--cyan),
+    3px 0 0 var(--cyan),
+    0 7px 0 #1b7f96;
+  transition: translate 0.12s steps(2);
+}
+
+.card a.go-link:hover {
+  translate: 0 -2px;
+}
+
+.card a.go-link:active {
+  translate: 0 3px;
+  box-shadow:
+    0 -3px 0 var(--cyan),
+    0 3px 0 var(--cyan),
+    -3px 0 0 var(--cyan),
+    3px 0 0 var(--cyan);
+}
+
+.card .go {
+  margin-top: auto;
+  align-self: flex-start;
+  padding: 6px 0;
+  font-size: 18px;
+  color: var(--muted);
+}
+
+/* jalur orbit */
+.orbit {
+  position: relative;
+}
+
+.path {
+  position: absolute;
+  left: 12px;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--nebula);
+}
+
+.path i {
+  position: absolute;
+  inset: 0;
+  background: var(--cyan);
+  transform-origin: top;
+}
+
+.orbit li {
+  position: relative;
+  box-sizing: border-box;
+  padding: 0 0 26px 46px;
+  transition:
+    opacity 0.25s steps(4),
+    transform 0.3s steps(5);
+}
+
+.orbit li > canvas {
+  position: absolute;
+  left: -7px;
+  top: 8px;
+  width: 42px;
+  height: 30px;
+}
+
+.orbit .px {
+  padding: 12px 18px;
+}
+
+.orbit .kind {
+  font: 10px/1.8 var(--display);
+  color: var(--pink);
+}
+
+.orbit h3 {
+  font: 400 27px/1.2 var(--body);
+}
+
+.orbit .year {
+  color: var(--cyan);
+}
+
+.orbit .note {
+  color: var(--muted);
+}
+
+.anim .orbit li:not(.on) {
+  opacity: 0.28;
+  transform: translateX(34px);
+}
+
+@media (min-width: 760px) {
+  .path {
+    left: calc(50% - 2px);
+  }
+
+  .orbit li {
+    width: 50%;
+    padding: 0 42px 6px 0;
+  }
+
+  .orbit li > canvas {
+    left: auto;
+    right: -21px;
+  }
+
+  .orbit li:nth-child(even) {
+    margin-left: 50%;
+    padding: 0 0 6px 42px;
+  }
+
+  .orbit li:nth-child(even) > canvas {
+    right: auto;
+    left: -21px;
+  }
+
+  .anim .orbit li:not(.on):nth-child(odd) {
+    transform: translateX(-34px);
+  }
+}
+
+/* stasiun sinyal */
+.station {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 32px;
+  align-items: start;
+}
+
+.dish {
+  position: relative;
+  width: 160px;
+  margin: 0 auto 24px;
+  padding-top: 34px;
+}
+
+#sat {
+  width: 160px;
+  height: 80px;
+}
+
+.wave {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 16px;
+  height: 8px;
+  margin-left: -8px;
+  border-top: 4px solid var(--cyan);
+  opacity: 0.6;
+}
+
+.wave + .wave {
+  top: 14px;
+  width: 44px;
+  margin-left: -22px;
+}
+
+.anim .wave {
+  animation: blink 0.9s steps(1) infinite;
+}
+
+.anim .wave + .wave {
+  animation-delay: 0.45s;
+}
+
+.channels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(165px, 100%), 1fr));
+  gap: 12px;
+}
+
+.channels > :last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+.channels > * {
+  --edge: var(--nebula);
+  display: block;
+  text-decoration: none;
+  padding: 10px 14px;
+}
+
+.channels a:hover {
+  --edge: var(--yellow);
+  translate: 0 -3px;
+}
+
+.channels b {
+  display: block;
+  font: 10px/2 var(--display);
+  color: var(--cyan);
+}
+
+.term {
+  padding: 20px;
+}
+
+.term h3 {
+  font: 13px/1.8 var(--display);
+  color: var(--cyan);
+  margin-bottom: 12px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+input,
+textarea {
+  box-sizing: border-box;
+  width: 100%;
+  background: var(--space);
+  border: 2px solid var(--nebula);
+  padding: 8px 12px;
+}
+
+.msgs {
+  max-height: 220px;
+  overflow-y: auto;
+  margin-top: 8px;
+}
+
+.msgs li {
+  padding: 8px 0;
+  border-bottom: 2px dashed var(--nebula);
+}
+
+.msgs b {
+  color: var(--yellow);
+}
+
+.msgs time {
+  float: right;
+  color: var(--muted);
+  font-size: 18px;
+}
+
+.small {
+  color: var(--muted);
+  font-size: 18px;
+  margin-top: 10px;
+}
+
+@media (max-width: 760px) {
+  .station {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* tanpa gravitasi */
+.zerog {
+  position: relative;
+  height: 340px;
+  overflow: hidden;
+  margin-top: 56px;
+}
+
+.bigname {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 62px;
+  text-align: center;
+  white-space: nowrap;
+  font: min(64px, calc((100vw - 40px) / 13)) / 1 var(--display);
+  text-transform: uppercase;
+  text-shadow: 4px 4px 0 var(--pink);
+}
+
+.horizon {
+  position: absolute;
+  left: -20%;
+  right: -20%;
+  bottom: -150px;
+  height: 194px;
+  border-radius: 50%;
+  background: var(--nebula);
+  box-shadow: 0 -5px 0 var(--pink);
+}
+
+.chip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 1;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  background: var(--panel);
+  padding: 9px;
+  min-width: 28px;
+  font-size: 17px;
+  line-height: 1;
+  box-shadow:
+    0 -3px 0 var(--cyan),
+    0 3px 0 var(--cyan),
+    -3px 0 0 var(--cyan),
+    3px 0 0 var(--cyan);
+}
+
+.chip canvas {
+  width: 28px;
+  height: 28px;
+}
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  padding-block: 18px calc(env(safe-area-inset-bottom, 0px) + 80px);
+}
+
+@media (min-width: 900px) {
+  footer {
+    padding-block: 18px 28px;
+  }
+}
+
+/* loading */
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: var(--space);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  transition: transform 0.5s steps(9);
+  cursor: pointer;
+}
+
+.loader.up {
+  transform: translateY(-105%);
+}
+
+#lrocket {
+  width: 66px;
+  height: 90px;
+}
+
+.meter {
+  width: min(260px, 70vw);
+  height: 20px;
+  border: 4px solid var(--star);
+}
+
+.meter i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--yellow) 0 8px,
+    transparent 8px 12px
+  );
+}
+
+.loader p {
+  font: 14px var(--display);
+}
+
+/* Halaman 404 */
+.not-found {
+  min-height: 80vh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 40px 16px;
+}
+
+.not-found .code {
+  font: clamp(56px, 14vw, 120px) / 1.2 var(--display);
+  color: var(--yellow);
+  text-shadow: 6px 6px 0 var(--pink);
+}
+
+.not-found .sub {
+  margin: 18px 0 30px;
 }
