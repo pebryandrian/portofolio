@@ -41,6 +41,13 @@ export type AwardItem = {
   link: string;
 };
 
+export type GalleryItem = {
+  /** Path foto di folder `public/`, contoh: "/galeri/misi-1.jpg". Kosong = ilustrasi pixel bawaan. */
+  foto: string;
+  /** Keterangan singkat di bawah foto. */
+  judul: string;
+};
+
 export type ContactChannels = {
   instagram: string;
   github: string;
@@ -74,6 +81,9 @@ export type PortfolioData = {
   proyek: ProjectItem[];
   sertifikat: AwardItem[];
   penghargaan: AwardItem[];
+
+  /** Galeri "Log Misi": kartu tersebar yang makin membesar lalu menghilang saat scroll. */
+  galeri: GalleryItem[];
 
   /** Benda melayang di bagian paling bawah, contoh: "HTML", "React". */
   skill: string[];
@@ -167,6 +177,19 @@ export const portfolio: PortfolioData = {
   sertifikat: [],
   penghargaan: [],
 
+  // Kosongkan `foto` untuk memakai ilustrasi pixel-art luar angkasa bawaan.
+  // Isi path foto di public/ (mis. "/galeri/misi-1.jpg") untuk foto asli.
+  galeri: [
+    { foto: "", judul: "Peluncuran" },
+    { foto: "", judul: "Pilot" },
+    { foto: "", judul: "Orbit" },
+    { foto: "", judul: "Ruang kendali" },
+    { foto: "", judul: "Planet asing" },
+    { foto: "", judul: "Kontak UFO" },
+    { foto: "", judul: "Lintasan komet" },
+    { foto: "", judul: "Fajar di orbit" },
+  ],
+
   skill: [
     "TypeScript",
     "JavaScript",
@@ -183,7 +206,7 @@ export const portfolio: PortfolioData = {
   ],
 
   kontak: {
-    instagram: "",
+    instagram: "pebryandriann",
     github: "pebryandrian",
     linkedin: "pebry-andrian-",
     tiktok: "",
