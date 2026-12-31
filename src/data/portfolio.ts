@@ -122,8 +122,8 @@ export const portfolio: PortfolioData = {
       deskripsi:
         "Aplikasi work management untuk studio kreatif: proyek, tugas, Kanban, Gantt, Calendar, dan Doc dengan peran PM & Member.",
       teknologi: "Next.js · TypeScript · Supabase · Tailwind CSS",
-      link: "https://github.com/pebryandrian/invisual-work-management",
-      gambar: "",
+      link: "https://invisual-five.vercel.app",
+      gambar: "/projects/invisual-work-management.jpg",
     },
     {
       nama: "CaptionKu",
@@ -131,7 +131,7 @@ export const portfolio: PortfolioData = {
         "Pembuat caption media sosial & deskripsi produk berbasis AI untuk UMKM Indonesia.",
       teknologi: "Next.js · Google Gemini · TypeScript · Tailwind CSS",
       link: "https://captionku-one.vercel.app",
-      gambar: "",
+      gambar: "/projects/captionku.jpg",
     },
     {
       nama: "Jigokubara-Gumi",
@@ -139,15 +139,15 @@ export const portfolio: PortfolioData = {
         "Sistem administrasi organisasi roleplay FiveM: stok brankas, deposit/withdraw, crafting, dan audit log.",
       teknologi: "Next.js · Supabase · Tailwind CSS · Playwright",
       link: "https://jigokubara-gumi.vercel.app",
-      gambar: "",
+      gambar: "/projects/jigokubara-gumi.jpg",
     },
     {
       nama: "Invisual Studio",
       deskripsi:
         "Website studio desain visual: identitas visual, ilustrasi, dan desain kemasan.",
       teknologi: "Next.js · TypeScript · Tailwind CSS · Framer Motion",
-      link: "https://invisual-five.vercel.app",
-      gambar: "",
+      link: "https://invisual-studio-one.vercel.app",
+      gambar: "/projects/invisual-studio.jpg",
     },
     {
       nama: "UNHEIR",
@@ -155,7 +155,7 @@ export const portfolio: PortfolioData = {
         "Storefront studio clothing independen: katalog, varian warna & ukuran, keranjang, checkout, dan riwayat pesanan.",
       teknologi: "Next.js · Supabase · Tailwind CSS",
       link: "https://unheir.vercel.app",
-      gambar: "",
+      gambar: "/projects/unheir.jpg",
     },
     {
       nama: "HB Wallet",
@@ -163,7 +163,7 @@ export const portfolio: PortfolioData = {
         "PWA keuangan pribadi berbahasa Indonesia: catat transaksi, budget, dan insight 50/30/20.",
       teknologi: "Next.js · Supabase · Recharts · Capacitor",
       link: "https://hb-wallet-phi.vercel.app",
-      gambar: "",
+      gambar: "/projects/hb-wallet.jpg",
     },
     {
       nama: "Undara",
@@ -171,7 +171,7 @@ export const portfolio: PortfolioData = {
         "Platform undangan pernikahan digital: 6 templat, editor pratinjau langsung, checkout, dan RSVP tamu.",
       teknologi: "Vite · Node.js · SQLite",
       link: "https://github.com/pebryandrian/undara",
-      gambar: "",
+      gambar: "/projects/undara.jpg",
     },
   ],
   sertifikat: [],
