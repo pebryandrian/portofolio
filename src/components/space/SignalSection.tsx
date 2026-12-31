@@ -12,7 +12,7 @@ import {
   type ContactKey,
 } from "@/data/portfolio";
 import { PixelSprite } from "./PixelSprite";
-import { ICONS, SAT, hash, safeUrl } from "./pixels";
+import { CHANNEL_ICONS, ICONS, SAT, hash, safeUrl } from "./pixels";
 import type { MotionRef } from "./types";
 
 const CHANNELS: Array<{ key: ContactKey; label: string; base: string }> = [
@@ -282,7 +282,29 @@ export function SignalSection({ motionRef }: { motionRef: MotionRef }) {
               {CHANNELS.filter((ch) => (portfolio.kontak?.[ch.key] || "").trim()).map((ch) => {
                 const value = portfolio.kontak?.[ch.key] || "";
                 const href = channelHref(ch.key, ch.base);
-                const label = <b>{ch.label.toUpperCase()}</b>;
+                const icon = CHANNEL_ICONS[ch.key];
+                const label = (
+                  <span
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: 8,
+                    }}
+                  >
+                    {icon ? (
+                      <PixelSprite
+                        rows={icon}
+                        style={{
+                          width: 20,
+                          height: 20,
+                          flex: "none",
+                          imageRendering: "pixelated",
+                        }}
+                      />
+                    ) : null}
+                    <b>{ch.label.toUpperCase()}</b>
+                  </span>
+                );
                 const valueEl = (
                   <span className={value ? undefined : "ph"}>
                     {value || `[isi ${ch.label}]`}

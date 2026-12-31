@@ -408,6 +408,80 @@ export function drawPlanet(cv: HTMLCanvasElement, n: number): void {
   }
 }
 
+/** Logo kanal kontak (Kirim sinyal): Instagram, GitHub, LinkedIn, TikTok, Email. */
+export const CHANNEL_ICONS: Record<string, string[]> = {
+  instagram: [
+    "............",
+    "..PPPPPPPP..",
+    ".PPPPPPPPPP.",
+    ".P......Y.P.",
+    ".P...WW...P.",
+    ".P..WWWW..P.",
+    ".P..WWWW..P.",
+    ".P...WW...P.",
+    ".P........P.",
+    ".PPPPPPPPPP.",
+    "..PPPPPPPP..",
+    "............",
+  ],
+  github: [
+    "..W......W..",
+    "..WW....WW..",
+    "..WWW..WWW..",
+    "..WWWWWWWW..",
+    ".WWWWWWWWWW.",
+    ".WWWWWWWWWW.",
+    ".WWWWWWWWWW.",
+    "..WWWWWWWW..",
+    "...WW..WW...",
+    "...WW..WW...",
+    "............",
+    "............",
+  ],
+  linkedin: [
+    ".NNNNNNNNNN.",
+    "NNNNNNNNNNNN",
+    "NNWWNNNNNNNN",
+    "NNWWNNNNNNNN",
+    "NNNNNWWWWWWN",
+    "NNWWNWWNNWWN",
+    "NNWWNWWNNWWN",
+    "NNWWNWWNNWWN",
+    "NNWWNWWNNWWN",
+    "NNNNNNNNNNNN",
+    "NNNNNNNNNNNN",
+    ".NNNNNNNNNN.",
+  ],
+  tiktok: [
+    "......PPP...",
+    ".....PPPPP..",
+    ".....PP.PP..",
+    ".....PP..P..",
+    ".....PP.....",
+    ".....PP.....",
+    "..PPPP......",
+    ".PPPPPP.....",
+    ".PPPPPP.....",
+    "..PPPP......",
+    "............",
+    "............",
+  ],
+  email: [
+    "............",
+    "............",
+    ".CCCCCCCCCC.",
+    ".CCCCCCCCCC.",
+    ".CC.CCCC.CC.",
+    ".CCC.CC.CCC.",
+    ".CCCC..CCCC.",
+    ".CCCCCCCCCC.",
+    ".CCCCCCCCCC.",
+    "............",
+    "............",
+    "............",
+  ],
+};
+
 /** Tolak URL berbahaya (javascript:, data:) tetapi biarkan link biasa. */
 export function safeUrl(u: string | undefined | null): string {
   return u && !/^\s*(javascript|data):/i.test(u) ? u : "";
