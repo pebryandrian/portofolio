@@ -203,13 +203,13 @@ export const portfolio: PortfolioData = {
   // Isi path foto di public/ (mis. "/gallery/log-01.webp") untuk foto asli.
   // Urutan = urutan muncul & menghilang; kartu ke-8 (tengah) berformat lebar.
   galeri: [
-    { foto: "/gallery/log-01.webp", judul: "Sehabis acara" },
-    { foto: "/gallery/log-02.webp", judul: "Serah terima" },
-    { foto: "/gallery/log-03-v2.webp", judul: "Basecamp malam" },
-    { foto: "/gallery/log-04.webp", judul: "Almamater" },
-    { foto: "/gallery/log-05.webp", judul: "Sesi malam" },
-    { foto: "/gallery/log-06-v2.webp", judul: "Di atas awan" },
-    { foto: "/gallery/log-07-v2.webp", judul: "Tepi taman" },
+    { foto: "/gallery/log-01.webp", judul: "Beres Praktikum" },
+    { foto: "/gallery/log-02.webp", judul: "Deadlix" },
+    { foto: "/gallery/log-03-v2.webp", judul: "Bukber" },
+    { foto: "/gallery/log-04.webp", judul: "UAS Part 1" },
+    { foto: "/gallery/log-05.webp", judul: "Praktikum Part 2" },
+    { foto: "/gallery/log-06-v2.webp", judul: "Uas part 2" },
+    { foto: "/gallery/log-07-v2.webp", judul: "Nongkrong" },
     { foto: "/gallery/log-08-v2.webp", judul: "MABES TIF 2022" },
   ],
 

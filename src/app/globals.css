@@ -1232,6 +1232,11 @@ html:not(.anim) #floater {
   .log-item.wide {
     width: 140px;
   }
+
+  .log-cap {
+    font-size: 15px;
+    gap: 6px;
+  }
 }
 
 .log-item:nth-child(3n + 1) {
@@ -1284,9 +1289,7 @@ html:not(.anim) #floater {
   padding: 8px 2px 9px;
   color: var(--space);
   font-size: 19px;
-  line-height: 1.1;
-  white-space: nowrap;
-  overflow: hidden;
+  line-height: 1.05;
 }
 
 .log-cap b {
@@ -1299,8 +1302,9 @@ html:not(.anim) #floater {
 }
 
 .log-cap span {
-  overflow: hidden;
-  text-overflow: ellipsis;
+  min-width: 0;
+  overflow-wrap: normal;
+  word-break: normal;
 }
 
 /* Desktop: bagian menempel satu layar selama kartu membesar & memudar. */
@@ -1322,7 +1326,7 @@ html:not(.anim) #floater {
    tanpa pin. Cincin orbit disembunyikan agar tidak menabrak tata letak. */
 @media (max-width: 899px) {
   .log-field {
-    height: clamp(760px, 200vw, 840px);
+    height: clamp(840px, 215vw, 900px);
   }
 
   .log-ring {
@@ -1332,15 +1336,15 @@ html:not(.anim) #floater {
   .log-item {
     left: var(--mx);
     top: var(--my);
-    width: clamp(100px, 26vw, 116px);
+    width: clamp(112px, 30vw, 132px);
   }
 
   .log-item.wide {
-    width: clamp(132px, 34vw, 148px);
+    width: clamp(140px, 36vw, 160px);
   }
 
   .log-cap {
-    font-size: 17px;
+    font-size: 16px;
     padding: 6px 2px 7px;
     gap: 6px;
   }
