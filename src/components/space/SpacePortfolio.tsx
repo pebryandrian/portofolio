@@ -16,13 +16,22 @@ import { HeroScene } from "./HeroScene";
 import { PilotSection } from "./PilotSection";
 import { WorksSection } from "./WorksSection";
 import { OrbitSection } from "./OrbitSection";
+import { MissionLogSection } from "./MissionLogSection";
 import { SignalSection } from "./SignalSection";
 
-const SECTION_IDS = ["home", "pilot", "misi", "jalur", "sinyal"] as const;
+const SECTION_IDS = [
+  "home",
+  "pilot",
+  "misi",
+  "log",
+  "jalur",
+  "sinyal",
+] as const;
 const NAV_ITEMS = [
   { label: "Home", href: "#home" },
   { label: "Pilot", href: "#pilot" },
   { label: "Misi", href: "#misi" },
+  { label: "Log", href: "#log" },
   { label: "Jalur", href: "#jalur" },
   { label: "Sinyal", href: "#sinyal" },
 ];
@@ -74,6 +83,7 @@ export function SpacePortfolio() {
     let gsapContext: { revert(): void } | null = null;
     let railContext: { revert(): void } | null = null;
     let railCleanup: (() => void) | null = null;
+    let logContext: { revert(): void } | null = null;
 
     const sky =
       neb && stars ? createSky(neb, stars) : null;
@@ -183,6 +193,106 @@ export function SpacePortfolio() {
                 invalidateOnRefresh: true,
               },
             });
+          }, root!);
+        };
+
+        /** Galeri log misi: kartu muncul satu per satu (tidak sekaligus),
+         *  lalu seluruh bidang galeri membesar (zoom kamera) sehingga kartu
+         *  terdorong ke tepi layar dan memudar hingga hilang.
+         *  Di desktop bagian menempel satu layar (pin) agar efeknya dramatis;
+         *  di layar sempit efek tetap jalan tanpa pin. */
+        const setupLog = () => {
+          logContext?.revert();
+          logContext = null;
+          const sec = root!.querySelector<HTMLElement>("#log");
+          const field = root!.querySelector<HTMLElement>(".log-field");
+          const cards = Array.from(
+            root!.querySelectorAll<HTMLElement>(".log-item"),
+          );
+          const inners = cards
+            .map((card, order) => ({
+              el: card.querySelector<HTMLElement>(".log-card"),
+              order,
+            }))
+            .filter(
+              (x): x is { el: HTMLElement; order: number } => x.el !== null,
+            );
+          inners.forEach((x) => {
+            x.el.style.transform = "";
+            x.el.style.opacity = "";
+            x.el.style.visibility = "";
+          });
+          if (field) field.style.transform = "";
+          if (!sec || !field || !inners.length) return;
+
+          const desktop = window.matchMedia("(min-width: 900px)").matches;
+          sec.classList.toggle("pinnable", desktop);
+
+          // Zoom kamera sudah berjalan sejak awal scroll (tidak menunggu
+          // semua kartu muncul): mula-mula pelan lalu makin cepat mendekat.
+          // Di tengah zoom kartu tetap muncul satu per satu, dan kartu yang
+          // lebih dulu muncul lebih dulu memudar perlahan (FIFO) sehingga
+          // kartu baru muncul sementara kartu lama menghilang.
+          const enter = 0.02;
+          const stagger = desktop ? 0.04 : 0.035;
+          const pop = desktop ? 0.07 : 0.06;
+          const zoomPow = desktop ? 1.5 : 1.6;
+          const zoomMax = desktop ? 2.85 : 2.3;
+
+          const fadeStart = desktop ? 0.26 : 0.26;
+          const fadeDur = desktop ? 0.18 : 0.16;
+          const fadeStep =
+            (1 - fadeDur - fadeStart) / Math.max(1, inners.length - 1);
+
+          const paint = (p: number) => {
+            const zoomT = Math.pow(Math.max(0, Math.min(1, p)), zoomPow);
+            field.style.transform = `scale(${(1 + (zoomMax - 1) * zoomT).toFixed(4)})`;
+
+            for (const item of inners) {
+              const start = enter + item.order * stagger;
+              const appear = Math.max(0, Math.min(1, (p - start) / pop));
+              const shown = 1 - Math.pow(1 - appear, 2);
+              const baseScale = 0.55 + 0.45 * shown;
+
+              // Giliran pudar mengikuti giliran muncul (FIFO), sudah mulai
+              // saat kartu terakhir masih berdatangan.
+              const fStart = fadeStart + item.order * fadeStep;
+              const ft = Math.max(0, Math.min(1, (p - fStart) / fadeDur));
+              const fade = 1 - Math.pow(ft, 1.5);
+              const opacity = shown * fade;
+
+              item.el.style.transform = `scale(${baseScale.toFixed(4)})`;
+              item.el.style.opacity = opacity.toFixed(4);
+              item.el.style.visibility =
+                appear <= 0 || opacity <= 0.001 ? "hidden" : "visible";
+            }
+          };
+
+          logContext = gsap.context(() => {
+            const state = { p: 0 };
+            const trigger = desktop
+              ? {
+                  trigger: sec,
+                  start: "top top",
+                  end: "+=130%",
+                  pin: true,
+                  scrub: 0.6,
+                  invalidateOnRefresh: true,
+                }
+              : {
+                  trigger: field ?? sec,
+                  start: "top 92%",
+                  end: "bottom 30%",
+                  scrub: 0.5,
+                  invalidateOnRefresh: true,
+                };
+            gsap.to(state, {
+              p: 1,
+              ease: "none",
+              scrollTrigger: trigger,
+              onUpdate: () => paint(state.p),
+            });
+            paint(0);
           }, root!);
         };
 
@@ -324,9 +434,14 @@ export function SpacePortfolio() {
         }, root!);
 
         setupRail();
+        setupLog();
 
         const onRailChange = () => {
           setupRail();
+          // Pin galeri dihitung ulang: kategori karya yang berganti mengubah
+          // tinggi pin rel di atasnya, jadi pin #log harus dibuat ulang agar
+          // posisi mulainya tidak tertinggal dan menabrak bagian karya.
+          setupLog();
           ScrollTrigger.refresh();
         };
         window.addEventListener("rail:change", onRailChange);
@@ -341,6 +456,9 @@ export function SpacePortfolio() {
           railContext?.revert();
           railContext = null;
           stage?.classList.remove("pinnable");
+          logContext?.revert();
+          logContext = null;
+          root!.querySelector<HTMLElement>("#log")?.classList.remove("pinnable");
         };
         railCleanup = cleanupRail;
 
@@ -464,6 +582,7 @@ export function SpacePortfolio() {
         <HeroScene roleLine={roleLine} />
         <PilotSection />
         <WorksSection motionRef={motionRef} />
+        <MissionLogSection />
         <OrbitSection />
         <SignalSection motionRef={motionRef} />
       </main>

@@ -32,6 +32,8 @@ src/
 │  ├─ HeroScene.tsx      # peluncuran roket (pin + scrub)
 │  ├─ PilotSection.tsx   # kartu pilot + ganti baju astronaut
 │  ├─ WorksSection.tsx   # planet pemilih proyek/sertifikat/penghargaan
+│  ├─ MissionLogSection.tsx # galeri "Log Misi" (zoom + memudar saat scroll)
+│  ├─ galleryArt.ts      # 8 ilustrasi pixel-art galeri di <canvas>
 │  ├─ OrbitSection.tsx   # jalur orbit pendidikan & pengalaman
 │  ├─ SignalSection.tsx  # kontak, buku tamu lokal, benda melayang
 │  ├─ Loader.tsx         # layar loading roket
@@ -66,6 +68,7 @@ export const portfolio: PortfolioData = {
   proyek: [...],          // nama, deskripsi, teknologi, link, gambar
   sertifikat: [...],      // nama, penerbit, tahun, link
   penghargaan: [...],
+  galeri: [...],          // foto, judul (kosong = ilustrasi pixel bawaan)
   skill: [...],           // benda melayang di bagian bawah
   kontak: { instagram, github, linkedin, tiktok, email },
   url: "https://pebryandrian.com", // ganti sebelum deploy (SEO/OG)
@@ -80,6 +83,10 @@ export const portfolio: PortfolioData = {
 - Jumlah planet kategori (`proyek`, `sertifikat`, `penghargaan`) mengikuti
   panjang array secara otomatis. Tambah/hapus baris sesukamu.
 - `skill` mengisi chip yang melayang dan bisa digeser/dilempar.
+- `galeri` mengisi 8 kartu "Log Misi" (maks. 8 slot; urutan = tata letak).
+  Kosongkan `foto` untuk ilustrasi pixel bertema, atau isi path foto di
+  `public/` (mis. `"/galeri/misi-1.jpg"`). Foto potret 3:4 untuk kartu biasa
+  dan lanskap 4:3 untuk kartu lebar (slot 3, 5, 7).
 - `kontak` cukup diisi username (mis. `"pebry"`) atau URL lengkap.
 - `pendidikan` dan `pengalaman` membentuk jalur orbit zigzag.
 
@@ -94,6 +101,13 @@ export const portfolio: PortfolioData = {
   horizontal (bisa diseret, digeser dengan tombol panah, atau `Shift` +
   roda); di desktop rel menempel di layar sehingga scroll ke bawah menggeser
   kartu ke samping dulu sebelum halaman lanjut.
+- **Log misi:** galeri kartu foto tersebar acak (tidak berurutan); zoom
+  kamera sudah berjalan sejak awal scroll sehingga kartu muncul satu per
+  satu di tengah zoom, lalu kartu yang lebih dulu muncul lebih dulu memudar
+  perlahan (FIFO) — kartu baru berdatangan sementara kartu lama menghilang,
+  tidak berbarengan — hingga semuanya hilang. Di desktop bagian menempel
+  satu layar selama animasi; di layar sempit efek tetap jalan saat menggulir
+  tanpa pin.
 - **Jalur:** garis orbit terisi saat di-scroll, entri aktif menyala.
 - **Sinyal:** buku tamu disimpan di `localStorage` browser (mode contoh).
 - **Benda melayang:** chip skill memantul, bisa diseret dan dilempar.
