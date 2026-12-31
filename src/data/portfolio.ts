@@ -42,7 +42,7 @@ export type AwardItem = {
 };
 
 export type GalleryItem = {
-  /** Path foto di folder `public/`, contoh: "/galeri/misi-1.jpg". Kosong = ilustrasi pixel bawaan. */
+  /** Path foto di folder `public/`, contoh: "/gallery/log-01.webp". Kosong = ilustrasi pixel bawaan. */
   foto: string;
   /** Keterangan singkat di bawah foto. */
   judul: string;
@@ -200,16 +200,17 @@ export const portfolio: PortfolioData = {
   penghargaan: [],
 
   // Kosongkan `foto` untuk memakai ilustrasi pixel-art luar angkasa bawaan.
-  // Isi path foto di public/ (mis. "/galeri/misi-1.jpg") untuk foto asli.
+  // Isi path foto di public/ (mis. "/gallery/log-01.webp") untuk foto asli.
+  // Urutan = urutan muncul & menghilang; kartu ke-8 (tengah) berformat lebar.
   galeri: [
-    { foto: "", judul: "Peluncuran" },
-    { foto: "", judul: "Pilot" },
-    { foto: "", judul: "Orbit" },
-    { foto: "", judul: "Ruang kendali" },
-    { foto: "", judul: "Planet asing" },
-    { foto: "", judul: "Kontak UFO" },
-    { foto: "", judul: "Lintasan komet" },
-    { foto: "", judul: "Fajar di orbit" },
+    { foto: "/gallery/log-01.webp", judul: "Sehabis acara" },
+    { foto: "/gallery/log-02.webp", judul: "Serah terima" },
+    { foto: "/gallery/log-03.webp", judul: "Basecamp malam" },
+    { foto: "/gallery/log-04.webp", judul: "Almamater" },
+    { foto: "/gallery/log-05.webp", judul: "Sesi malam" },
+    { foto: "/gallery/log-06.webp", judul: "Di atas awan" },
+    { foto: "/gallery/log-07.webp", judul: "Tepi taman" },
+    { foto: "/gallery/log-08.webp", judul: "MABES TIF 2022" },
   ],
 
   skill: [

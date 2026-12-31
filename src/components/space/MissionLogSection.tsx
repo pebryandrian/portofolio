@@ -16,19 +16,19 @@ type Slot = {
   wide?: boolean;
 };
 
-/* Kartu tersebar acak seperti foto yang dijatuhkan di meja misi (tidak
-   berurutan), tetap berjarak cukup agar tidak saling menumpuk. Urutan slot
-   = urutan item galeri = urutan kartu muncul & menghilang (muncul duluan,
-   hilang duluan). Slot paling luar ditempatkan lebih awal dan kartu tengah
-   paling akhir, supaya saat zoom sudah berjalan sejak awal kartu yang baru
-   muncul tetap terlihat di layar sebelum terdorong keluar. */
+/* Tujuh kartu potret dan satu kartu lebar di tengah (untuk foto lanskap).
+   Kartu lebar lain bisa diaktifkan dengan `wide: true` bila diperlukan.
+   Urutan slot = urutan item galeri = urutan kartu muncul & menghilang
+   (muncul duluan, hilang duluan). Slot paling luar ditempatkan lebih awal
+   dan kartu tengah paling akhir, supaya saat zoom sudah berjalan sejak awal
+   kartu yang baru muncul tetap terlihat di layar sebelum terdorong keluar. */
 const SLOTS: Slot[] = [
   { x: 92, y: 48, mx: 79, my: 37, rot: -8 },
   { x: 9, y: 74, mx: 17, my: 13, rot: 6 },
   { x: 74.5, y: 23, mx: 78, my: 63, rot: 7 },
   { x: 17, y: 22, mx: 23, my: 87, rot: -9 },
-  { x: 74, y: 79, mx: 68, my: 86, rot: -5, wide: true },
-  { x: 37, y: 17, mx: 69, my: 13, rot: -5, wide: true },
+  { x: 74, y: 79, mx: 68, my: 86, rot: -5 },
+  { x: 37, y: 17, mx: 69, my: 13, rot: -5 },
   { x: 30, y: 72, mx: 24, my: 62, rot: 5 },
   { x: 54.5, y: 48, mx: 29, my: 37, rot: 4, wide: true },
 ];

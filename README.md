@@ -83,10 +83,12 @@ export const portfolio: PortfolioData = {
 - Jumlah planet kategori (`proyek`, `sertifikat`, `penghargaan`) mengikuti
   panjang array secara otomatis. Tambah/hapus baris sesukamu.
 - `skill` mengisi chip yang melayang dan bisa digeser/dilempar.
-- `galeri` mengisi 8 kartu "Log Misi" (maks. 8 slot; urutan = tata letak).
-  Kosongkan `foto` untuk ilustrasi pixel bertema, atau isi path foto di
-  `public/` (mis. `"/galeri/misi-1.jpg"`). Foto potret 3:4 untuk kartu biasa
-  dan lanskap 4:3 untuk kartu lebar (slot 3, 5, 7).
+- `galeri` mengisi 8 kartu "Log Misi" (maks. 8 slot; urutan = tata letak,
+  urutan muncul, dan urutan memudar). Kosongkan `foto` untuk ilustrasi
+  pixel bertema, atau isi path foto di `public/` (mis. `"/gallery/log-01.webp"`).
+  Tata letak bawaan: 7 kartu potret 3:4 dan 1 kartu lebar 4:3 di tengah
+  (slot 8) untuk foto lanskap. Foto di `public/gallery/log-*.webp` sudah
+  dioptimalkan (sisi panjang maks. 1400px, WebP).
 - `kontak` cukup diisi username (mis. `"pebry"`) atau URL lengkap.
 - `pendidikan` dan `pengalaman` membentuk jalur orbit zigzag.
 
