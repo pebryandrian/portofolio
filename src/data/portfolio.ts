@@ -116,6 +116,13 @@ export const portfolio: PortfolioData = {
   ],
   pengalaman: [
     {
+      tempat: "GDSC",
+      posisi: "Member",
+      tahun: "April 2024 – Mei 2026",
+      keterangan:
+        "Pekerja lepas — Google Developer Student Clubs, komunitas developer mahasiswa.",
+    },
+    {
       tempat: "MirrorSpace",
       posisi: "Magang",
       tahun: "30 Juni – 1 Agustus 2025",
