@@ -22,17 +22,17 @@ import { SignalSection } from "./SignalSection";
 const SECTION_IDS = [
   "home",
   "pilot",
+  "jalur",
   "misi",
   "log",
-  "jalur",
   "sinyal",
 ] as const;
 const NAV_ITEMS = [
   { label: "Home", href: "#home" },
   { label: "Pilot", href: "#pilot" },
+  { label: "Jalur", href: "#jalur" },
   { label: "Misi", href: "#misi" },
   { label: "Log", href: "#log" },
-  { label: "Jalur", href: "#jalur" },
   { label: "Sinyal", href: "#sinyal" },
 ];
 
@@ -46,7 +46,8 @@ function boxOf(root: HTMLElement, id: string): HTMLElement | null {
 
 /**
  * Portofolio satu halaman: langit bintang, peluncuran roket, kartu pilot,
- * pemilih karya, jalur orbit, stasiun sinyal, dan ruang tanpa gravitasi.
+ * jalur orbit, pemilih karya, galeri log misi, stasiun sinyal, dan ruang
+ * tanpa gravitasi.
  */
 export function SpacePortfolio() {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -581,9 +582,9 @@ export function SpacePortfolio() {
       <main>
         <HeroScene roleLine={roleLine} />
         <PilotSection />
+        <OrbitSection />
         <WorksSection motionRef={motionRef} />
         <MissionLogSection />
-        <OrbitSection />
         <SignalSection motionRef={motionRef} />
       </main>
     </div>

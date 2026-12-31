@@ -99,6 +99,8 @@ export const portfolio: PortfolioData = {
   muncul "WELCOME TO MY PORTFOLIO" (dipin 240% lalu scrub).
 - **Pilot:** arahkan kursor (desktop) untuk menampilkan astronaut hanya di
   area sekitar kursor. Tidak ada aksi klik/ketuk; tampilan diam selalu foto.
+- **Jalur:** tepat di bawah Pilot; garis orbit terisi saat di-scroll, entri
+  aktif menyala.
 - **Karya:** pilih planet untuk berganti kategori. Kartu tampil sebagai rel
   horizontal (bisa diseret, digeser dengan tombol panah, atau `Shift` +
   roda); di desktop rel menempel di layar sehingga scroll ke bawah menggeser
@@ -110,7 +112,6 @@ export const portfolio: PortfolioData = {
   tidak berbarengan — hingga semuanya hilang. Di desktop bagian menempel
   satu layar selama animasi; di layar sempit efek tetap jalan saat menggulir
   tanpa pin.
-- **Jalur:** garis orbit terisi saat di-scroll, entri aktif menyala.
 - **Sinyal:** buku tamu disimpan di `localStorage` browser (mode contoh).
 - **Benda melayang:** chip skill memantul, bisa diseret dan dilempar.
 - **Menu samping/bawah** mengikuti bagian aktif; UFO menandai menu aktif,
