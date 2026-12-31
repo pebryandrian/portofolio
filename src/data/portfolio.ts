@@ -236,5 +236,5 @@ export const portfolio: PortfolioData = {
     email: "febryandrianjr@gmail.com",
   },
 
-  url: "https://pebry-portofolio.vercel.app",
+  url: "https://pebryandrian.my.id",
 };

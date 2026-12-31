@@ -71,7 +71,7 @@ export const portfolio: PortfolioData = {
   galeri: [...],          // foto, judul (kosong = ilustrasi pixel bawaan)
   skill: [...],           // benda melayang di bagian bawah
   kontak: { instagram, github, linkedin, tiktok, email },
-  url: "https://pebryandrian.com", // ganti sebelum deploy (SEO/OG)
+  url: "https://pebryandrian.my.id", // ganti sebelum deploy (SEO/OG)
 };
 ```
 
