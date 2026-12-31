@@ -53,7 +53,7 @@ export function SpacePortfolio() {
   const rootRef = useRef<HTMLDivElement>(null);
   const motionRef = useRef(false);
   const skyRef = useRef<Sky | null>(null);
-  const [showLoader, setShowLoader] = useState(false);
+  const [showLoader, setShowLoader] = useState(true);
 
   const peran = portfolio.peran || "Web Developer";
   const lokasi = portfolio.lokasi || "Bandung, Indonesia";
