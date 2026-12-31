@@ -120,7 +120,7 @@ export const portfolio: PortfolioData = {
       posisi: "Member",
       tahun: "April 2024 – Mei 2026",
       keterangan:
-        "Pekerja lepas — Google Developer Student Clubs, komunitas developer mahasiswa.",
+        "Member — Google Developer Student Clubs, komunitas developer mahasiswa.",
     },
     {
       tempat: "MirrorSpace",
