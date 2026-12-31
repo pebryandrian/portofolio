@@ -90,9 +90,10 @@ export const SUIT: string[] = HELM.map((row) => `..${row}..`).concat(
 );
 
 /* Astronaut setengah badan (48x50) untuk kartu pilot. Siluetnya disamakan
-   dengan potret setengah badan bieeeeeee.png (konten X 186..1765,
-   Y 457..2071) tetapi digambar lebih rinci agar tetap terbaca sebagai
-   helm, visor, panel dada, dan bahu saat muncul di sorotan hover. */
+   dengan potret setengah badan pilot.webp (proporsi konten sama dengan
+   sumber: X 186..1765, Y 457..2071) tetapi digambar lebih rinci agar tetap
+   terbaca sebagai helm, visor, panel dada, dan bahu saat muncul di sorotan
+   hover. */
 export const BUST: string[] = [
   ".....................KKKKKK.....................",
   "...................KKWWWWWWKK...................",

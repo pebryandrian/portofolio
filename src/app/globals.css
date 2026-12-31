@@ -616,9 +616,10 @@ html:not(.anim) #floater {
   image-rendering: pixelated;
 }
 
-/* Foto setengah badan (bieeeeeee.png 1920x2072, konten X 186..1765,
-   Y 457..2071 = 1580x1615). Dipetakan ke kotak konten 348x356 px pada
-   y 66..422 dan digeser 3.42px agar pusat wajah pas di tengah kartu. */
+/* Foto setengah badan (pilot.webp 1297x1400, proporsi konten sama dengan
+   sumber 1920x2072: X 186..1765, Y 457..2071 = 1580x1615). Dipetakan ke
+   kotak konten 348x356 px pada y 66..422 dan digeser 3.42px agar pusat
+   wajah pas di tengah kartu. */
 .stage .photo {
   position: absolute;
   left: 50%;

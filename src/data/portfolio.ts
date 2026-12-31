@@ -103,7 +103,7 @@ export const portfolio: PortfolioData = {
   bio: "Membangun aplikasi web yang bersih, cepat, dan mudah digunakan — dari antarmuka hingga logika di belakangnya.",
   cv: "",
 
-  foto: "/bieeeeeee.png", // tampilan awal: foto setengah badan
+  foto: "/pilot.webp", // tampilan awal: foto setengah badan
   fotoHover: "",          // saat hover: kosong = astronaut pixel
 
   pendidikan: [

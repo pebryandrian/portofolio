@@ -60,7 +60,7 @@ export const portfolio: PortfolioData = {
   bio: "",
   cv: "",                 // link Google Drive atau "/cv.pdf"
 
-  foto: "/bieeeeeee.png", // tampilan awal (setengah badan)
+  foto: "/pilot.webp", // tampilan awal (setengah badan)
   fotoHover: "",          // saat hover (kosong = astronaut pixel)
 
   pendidikan: [...],

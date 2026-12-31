@@ -19,6 +19,12 @@ const vt323 = VT323({
 
 const title = `Portofolio ${portfolio.nama}`;
 const description = `Website portofolio satu halaman bertema pixel art luar angkasa ${portfolio.nama}.`;
+const ogImage = {
+  url: "/og.jpg",
+  width: 1200,
+  height: 630,
+  alt: `Portofolio ${portfolio.nama} — ${portfolio.peran}, ${portfolio.lokasi}`,
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(portfolio.url),
@@ -47,11 +53,13 @@ export const metadata: Metadata = {
     siteName: title,
     title,
     description,
+    images: [ogImage],
   },
   twitter: {
     card: "summary_large_image",
     title,
     description,
+    images: [ogImage.url],
   },
   robots: {
     index: true,
