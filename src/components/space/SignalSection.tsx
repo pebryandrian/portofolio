@@ -278,36 +278,41 @@ export function SignalSection({ motionRef }: { motionRef: MotionRef }) {
               <i className="wave" />
               <PixelSprite id="sat" rows={SAT} />
             </div>
-            <div className="channels" id="channels">
+            <div
+              className="channels"
+              id="channels"
+              style={{ gridTemplateColumns: "repeat(4, minmax(0, 1fr))" }}
+            >
               {CHANNELS.filter((ch) => (portfolio.kontak?.[ch.key] || "").trim()).map((ch) => {
                 const value = portfolio.kontak?.[ch.key] || "";
                 const href = channelHref(ch.key, ch.base);
                 const icon = CHANNEL_ICONS[ch.key];
-                const label = (
-                  <span
+                // Ikon saja (tanpa teks); label & nilai tetap dibacakan untuk aksesibilitas.
+                const aria = `${ch.label}${value ? `: ${value}` : ""}`;
+                const tileStyle = {
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  aspectRatio: "1 / 1",
+                  padding: 10,
+                } as const;
+                const iconEl = icon ? (
+                  <PixelSprite
+                    rows={icon}
                     style={{
-                      display: "flex",
-                      alignItems: "center",
-                      gap: 8,
+                      width: "min(48px, 72%)",
+                      height: "auto",
+                      aspectRatio: "1 / 1",
+                      flex: "none",
+                      imageRendering: "pixelated",
                     }}
+                  />
+                ) : (
+                  <span
+                    aria-hidden="true"
+                    style={{ font: "13px/1 var(--display)", color: "var(--cyan)" }}
                   >
-                    {icon ? (
-                      <PixelSprite
-                        rows={icon}
-                        style={{
-                          width: 20,
-                          height: 20,
-                          flex: "none",
-                          imageRendering: "pixelated",
-                        }}
-                      />
-                    ) : null}
-                    <b>{ch.label.toUpperCase()}</b>
-                  </span>
-                );
-                const valueEl = (
-                  <span className={value ? undefined : "ph"}>
-                    {value || `[isi ${ch.label}]`}
+                    {ch.label.slice(0, 2).toUpperCase()}
                   </span>
                 );
 
@@ -316,16 +321,17 @@ export function SignalSection({ motionRef }: { motionRef: MotionRef }) {
                     key={ch.key}
                     className="px"
                     href={href}
+                    style={tileStyle}
+                    title={aria}
+                    aria-label={aria}
                     target={href.startsWith("mailto:") ? undefined : "_blank"}
                     rel={href.startsWith("mailto:") ? undefined : "noopener"}
                   >
-                    {label}
-                    {valueEl}
+                    {iconEl}
                   </a>
                 ) : (
-                  <div key={ch.key} className="px">
-                    {label}
-                    {valueEl}
+                  <div key={ch.key} className="px" style={tileStyle} title={aria} aria-label={aria}>
+                    {iconEl}
                   </div>
                 );
               })}
