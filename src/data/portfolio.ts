@@ -208,7 +208,7 @@ export const portfolio: PortfolioData = {
   kontak: {
     instagram: "pebryandriann",
     github: "pebryandrian",
-    linkedin: "pebry-andrian-",
+    linkedin: "pebry-andrian-a69b3429a",
     tiktok: "",
     email: "febryandrianjr@gmail.com",
   },
