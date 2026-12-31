@@ -22,6 +22,20 @@
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
+/* Sembunyikan scrollbar halaman agar tampilan bersih; scroll tetap jalan
+   lewat roda mouse, touch, keyboard, dan ScrollTrigger. */
+html {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
 *,
 *::before,
 *::after {
