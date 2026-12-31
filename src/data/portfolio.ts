@@ -114,7 +114,22 @@ export const portfolio: PortfolioData = {
       keterangan: "Fokus pada pengembangan web modern.",
     },
   ],
-  pengalaman: [],
+  pengalaman: [
+    {
+      tempat: "MirrorSpace",
+      posisi: "Magang",
+      tahun: "30 Juni – 1 Agustus 2025",
+      keterangan:
+        "Menyusun rancangan aplikasi mobile MirrorSpace: PRD, design system, kontrak API, keamanan, dan strategi pengujian.",
+    },
+    {
+      tempat: "Invisual Studio",
+      posisi: "Magang",
+      tahun: "11 Agustus – 26 September 2025",
+      keterangan:
+        "Mengembangkan website studio Invisual Studio dengan Next.js dan Tailwind CSS.",
+    },
+  ],
 
   proyek: [
     {
