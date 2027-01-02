@@ -104,10 +104,6 @@ export function MissionLogSection() {
                       <ArtCanvas index={i} />
                     )}
                   </div>
-                  <figcaption className="log-cap">
-                    <b>{String(i + 1).padStart(2, "0")}</b>
-                    <span>{judul}</span>
-                  </figcaption>
                 </div>
               </figure>
             );

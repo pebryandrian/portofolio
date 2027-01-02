@@ -44,7 +44,7 @@ export type AwardItem = {
 export type GalleryItem = {
   /** Path foto di folder `public/`, contoh: "/gallery/log-01.webp". Kosong = ilustrasi pixel bawaan. */
   foto: string;
-  /** Keterangan singkat di bawah foto. */
+  /** Judul untuk label aksesibilitas kartu (tidak ditampilkan di kartu). */
   judul: string;
 };
 
