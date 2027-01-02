@@ -99,7 +99,7 @@ export function MissionLogSection() {
                   <div className="log-shot">
                     {foto ? (
                       // eslint-disable-next-line @next/next/no-img-element -- foto galeri dari data pengguna
-                      <img src={foto} alt="" draggable={false} />
+                      <img src={foto} alt="" draggable={false} loading="lazy" decoding="async" />
                     ) : (
                       <ArtCanvas index={i} />
                     )}

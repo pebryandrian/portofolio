@@ -112,17 +112,25 @@ export function SpacePortfolio() {
       }
     }
 
-    function onScroll() {
+    // Handler scroll di-throttle ke satu kali per frame agar tidak memicu
+    // layout thrash puluhan kali per frame (penyebab utama scroll tersendat).
+    let scrollQueued = false;
+
+    function applyScroll() {
+      scrollQueued = false;
+      if (disposed) return;
+      const vh = window.innerHeight;
+      const y = window.scrollY;
       let active = 0;
       SECTION_IDS.forEach((id, i) => {
         const el = boxOf(root!, id);
-        if (el && el.getBoundingClientRect().top <= window.innerHeight * 0.45) {
+        if (el && el.getBoundingClientRect().top <= vh * 0.45) {
           active = i;
         }
       });
       const max =
-        document.documentElement.scrollHeight - window.innerHeight;
-      if (window.scrollY >= max - 4) active = SECTION_IDS.length - 1;
+        document.documentElement.scrollHeight - vh;
+      if (y >= max - 4) active = SECTION_IDS.length - 1;
 
       if (active !== current) {
         current = active;
@@ -130,15 +138,27 @@ export function SpacePortfolio() {
         moveUfo();
       }
 
-      const p = max > 0 ? Math.min(1, window.scrollY / max) : 0;
+      const p = max > 0 ? Math.min(1, y / max) : 0;
       const w = document.documentElement.clientWidth;
-      if (ship) ship.style.left = `${8 + p * (w - 42)}px`;
-      if (trail) trail.style.width = `${p * (w - 42)}px`;
-      if (!motionRef.current) skyRef.current?.draw(0, false);
+      // Transform (compositor-only) alih-alih left/width yang memicu layout.
+      if (ship) ship.style.transform = `translate3d(${8 + p * (w - 42)}px,0,0)`;
+      if (trail) trail.style.transform = `scaleX(${p.toFixed(4)})`;
     }
 
+    function onScroll() {
+      if (scrollQueued) return;
+      scrollQueued = true;
+      requestAnimationFrame(applyScroll);
+    }
+
+    // Langit bintang digambar ~30fps (cukup untuk kedipan & bintang jatuh)
+    // agar tidak membebani compositor tiap frame saat scroll.
+    let lastSky = 0;
     const loop = (t: number) => {
-      skyRef.current?.draw(t, motionRef.current);
+      if (t - lastSky >= 30) {
+        lastSky = t;
+        skyRef.current?.draw(t, motionRef.current);
+      }
       raf = requestAnimationFrame(loop);
     };
 
@@ -245,9 +265,13 @@ export function SpacePortfolio() {
           const fadeStep =
             (1 - fadeDur - fadeStart) / Math.max(1, inners.length - 1);
 
+          const last = inners.map(() => ({ t: "", o: "", v: "" }));
           const paint = (p: number) => {
             const zoomT = Math.pow(Math.max(0, Math.min(1, p)), zoomPow);
-            field.style.transform = `scale(${(1 + (zoomMax - 1) * zoomT).toFixed(4)})`;
+            const fieldTf = `scale(${(1 + (zoomMax - 1) * zoomT).toFixed(3)})`;
+            if (field.style.transform !== fieldTf) {
+              field.style.transform = fieldTf;
+            }
 
             for (const item of inners) {
               const start = enter + item.order * stagger;
@@ -262,10 +286,21 @@ export function SpacePortfolio() {
               const fade = 1 - Math.pow(ft, 1.5);
               const opacity = shown * fade;
 
-              item.el.style.transform = `scale(${baseScale.toFixed(4)})`;
-              item.el.style.opacity = opacity.toFixed(4);
-              item.el.style.visibility =
-                appear <= 0 || opacity <= 0.001 ? "hidden" : "visible";
+              const tf = `scale(${baseScale.toFixed(3)})`;
+              const op = opacity.toFixed(3);
+              const vis = appear <= 0 || opacity <= 0.001 ? "hidden" : "visible";
+              if (last[item.order].t !== tf) {
+                item.el.style.transform = tf;
+                last[item.order].t = tf;
+              }
+              if (last[item.order].o !== op) {
+                item.el.style.opacity = op;
+                last[item.order].o = op;
+              }
+              if (last[item.order].v !== vis) {
+                item.el.style.visibility = vis;
+                last[item.order].v = vis;
+              }
             }
           };
 

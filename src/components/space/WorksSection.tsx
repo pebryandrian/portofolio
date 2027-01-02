@@ -93,7 +93,7 @@ function WorkCard({
       <div className="shot">
         {item.gambar ? (
           // eslint-disable-next-line @next/next/no-img-element -- gambar proyek dari data pengguna
-          <img src={item.gambar} alt={item.nama || ""} draggable={false} />
+          <img src={item.gambar} alt={item.nama || ""} draggable={false} loading="lazy" decoding="async" />
         ) : isProject ? (
           <PixelPlanet n={index + 1} />
         ) : (

@@ -248,19 +248,38 @@ export function SignalSection({ motionRef }: { motionRef: MotionRef }) {
       });
     }
 
+    // Loop fisika hanya berjalan saat arena benar-benar terlihat: membaca
+    // getBoundingClientRect tiap frame saat offscreen memaksa layout ulang
+    // dan membuat scroll seluruh halaman tersendat.
     let raf = 0;
+    let visible = false;
     const loop = () => {
-      if (motionRef.current) {
-        const r = arena.getBoundingClientRect();
-        if (r.top < window.innerHeight && r.bottom > 0) floatChips();
-      }
+      raf = 0;
+      if (!visible || !motionRef.current) return;
+      floatChips();
       raf = requestAnimationFrame(loop);
     };
-    raf = requestAnimationFrame(loop);
+    const startLoop = () => {
+      if (!raf && visible && motionRef.current) raf = requestAnimationFrame(loop);
+    };
+    const io = new IntersectionObserver(
+      (entries) => {
+        visible = entries.some((en) => en.isIntersecting);
+        if (visible) startLoop();
+        else if (raf) {
+          cancelAnimationFrame(raf);
+          raf = 0;
+        }
+      },
+      { rootMargin: "120px 0px" },
+    );
+    io.observe(arena);
+    startLoop();
 
     return () => {
       cancelled = true;
-      cancelAnimationFrame(raf);
+      io.disconnect();
+      if (raf) cancelAnimationFrame(raf);
       window.removeEventListener("resize", onResize);
       cleanups.forEach((fn) => fn());
     };
